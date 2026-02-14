@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Jennyyy ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom, #ff758c, #ff7eb3);
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Click Button */
+.open-btn {
+    background: white;
+    color: #ff4d6d;
+    border: none;
+    padding: 20px 40px;
+    font-size: 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.open-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Falling flowers */
+.flower {
+    position: absolute;
+    top: -50px;
+    font-size: 24px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Card */
+.card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: white;
+    padding: 50px 70px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    transition: 0.8s ease;
+}
+
+.card h1 {
+    color: #ff4d6d;
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.card p {
+    color: #444;
+    font-size: 18px;
+}
+
+.show {
+    transform: translate(-50%, -50%) scale(1);
+}
+</style>
+</head>
+
+<body>
+
+<button class="open-btn" onclick="openCard()">💌 Click to Open</button>
+
+<div class="card" id="card">
+    <h1>Jennyyy ❤️</h1>
+    <h1>Aayuuu</h1>
+    <p>Happy Valentine’s Day 💝</p>
+    <p>You make my world brighter every single day ✨</p>
+</div>
+
+<!-- Romantic Music (Replace link if you want specific song) -->
+<audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function openCard() {
+    document.querySelector(".open-btn").style.display = "none";
+    document.getElementById("card").classList.add("show");
+    document.getElementById("music").play();
+    setInterval(createFlower, 300);
+}
+
+function createFlower() {
+    const flower = document.createElement("div");
+    flower.classList.add("flower");
+    flower.innerHTML = "🌸";
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (3 + Math.random() * 5) + "s";
+    flower.style.fontSize = (20 + Math.random() * 20) + "px";
+    document.body.appendChild(flower);
+
+    setTimeout(() => {
+        flower.remove();
+    }, 8000);
+}
+</script>
+
+</body>
+</html>
